@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === VANTA STUDIO COLOR SYSTEM === */
+  --color-void: #0a0a0a;
+  --color-obsidian: #0d0d0d;
+  --color-onyx: #141414;
+  --color-graphite: #1a1a1a;
+  --color-charcoal: #252525;
+  --color-ash: #6a6a6a;
+  --color-smoke: #999999;
+  --color-silver: #b5b5b5;
+  --color-pearl: #d4d0cb;
+  --color-ivory: #f5f0eb;
+  --color-gold: #c8a45e;
+  --color-gold-light: #e8d5b0;
+  --color-gold-muted: #8b7340;
+
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-ivory);
+
+  /* === TYPOGRAPHY === */
+  --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant', Georgia, 'Times New Roman', serif;
+}
+
+/* === BASE === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-void);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb { background: var(--color-charcoal); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* === KEYFRAMES === */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* === UTILITY CLASSES === */
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+
+/* === HORIZONTAL RULE === */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-charcoal), transparent);
+}
+
+/* === PROSE STYLES FOR BLOG/GUIDES === */
+.prose-vanta h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--color-ivory);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-vanta h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-ivory);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-vanta p {
+  color: var(--color-pearl);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.prose-vanta ul, .prose-vanta ol {
+  color: var(--color-pearl);
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-vanta li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+.prose-vanta strong {
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+
+.prose-vanta em {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+.prose-vanta blockquote {
+  border-left: 2px solid var(--color-gold);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-silver);
+}
